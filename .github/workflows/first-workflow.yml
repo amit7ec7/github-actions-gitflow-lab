@@ -62,9 +62,28 @@ jobs:
 
     deploy:
         name: Deploy Job
-        needs: security
+        needs: [build, test, security]
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
 
         steps:
             - name: Deploy Application
-              run: echo "Application deployed successfully"
+              run: |
+                echo "Starting Production Deployment"
+                echo "Application deployed successfully"
+    
+    variable-demo:
+        name: Environment Variable Demo
+        runs-on: ubuntu-latest
+
+        env:
+            APP_NAME: GitHubActionsLab
+            Environment: Development
+            Version: "1.0"
+
+        steps:
+            - name: Dispaly Apllication details
+              run: |
+                echo "Application: $APP_NAME"
+                echo "Environment: $ENVIRONMENT"
+                echo "Version: $VERSION"
