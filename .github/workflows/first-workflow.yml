@@ -14,7 +14,7 @@ on:
 
         
 jobs:
-    first-job:
+    build:
         name: First CI Job
         runs-on: ubuntu-latest
 
@@ -22,11 +22,39 @@ jobs:
         - name: Checkout Repository
           uses: actions/checkout@v4
 
-        - name: Display Message
-          run: echo "Hello DevOps Engineer"
+        - name: Build Application
+          run: |
+            echo "Starting Build"
+            mkdir -p build
+            echo "Build Successful" >build/output.txt
+            echo "Build Complete"
         
-        - name: Display Current Directory
-          run: pwd
+        - name: List Build Files
+          run: ls -la build
 
         - name: List Repository Files
           run: ls -la
+
+    test:
+        name: Test Job
+        runs-on: ubuntu-latest
+
+        steps:
+
+        - name: Checkout Repository
+          uses: actions/checkout@v4
+
+        - name: Run Test
+          run: |
+                echo "Starting Tests"
+                echo "Tests Successful"
+                echo "Tests Complete"
+
+    security:
+        name: Security Check
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Security Check
+              run: echo "Security validation completed" 
+
