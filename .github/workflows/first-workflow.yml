@@ -1,0 +1,32 @@
+name: My First GitHub Actions Workflow
+
+on:
+    push:
+        branches:
+            - main
+            - develop
+
+    pull_request:
+        branches:
+            - main     
+    
+    workflow_dispatch:
+
+        
+jobs:
+    first-job:
+        name: First CI Job
+        runs-on: ubuntu-latest
+
+        steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v4
+
+        - name: Display Message
+          run: echo "Hello DevOps Engineer"
+        
+        - name: Display Current Directory
+          run: pwd
+
+        - name: List Repository Files
+          run: ls -la
