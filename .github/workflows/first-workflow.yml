@@ -98,13 +98,13 @@ jobs:
                echo "Generated Build Version: $BUILD_VERSION"
 
 
-            -name: Generate Build Output
-            id: build_info
-            run: |
+            - name: Generate Build Output
+              id: build_info
+              run: |
                 echo "BUILD_VERSION=3.0.0" >> $GITHUB_ENV
             
-            -name: Display Build Output
-            run: |
+            - name: Display Build Output
+              run: |
                 echo "Build Version: ${{steps.build_info.outputs.BUILD_VERSION}}"
 
 
