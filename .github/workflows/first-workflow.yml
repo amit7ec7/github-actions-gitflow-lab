@@ -82,8 +82,31 @@ jobs:
             Version: "1.0"
 
         steps:
-            - name: Dispaly Apllication details
+            - name: Display Application Details
               run: |
                 echo "Application: $APP_NAME"
                 echo "Environment: $ENVIRONMENT"
                 echo "Version: $VERSION"
+
+            - name: Environment Variable Demo
+              run: |
+               echo "BuILD_Version= 2.0.0" >>&GITHUB_ENV
+               echo "Build version generated"
+
+            - name: Dispaly Generated Version
+              run: |
+               echo "Generated Build Version: $BUILD_VERSION"
+
+
+            -name: Generate Build Output
+            id: build_info
+            run: |
+                echo "BUILD_VERSION=3.0.0" >> $GITHUB_ENV
+            
+            -name: Display Build Output
+            run: |
+                echo "Build Version: ${{steps.build_info.outputs.BUILD_VERSION}}"
+
+
+
+    
