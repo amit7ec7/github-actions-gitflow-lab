@@ -90,7 +90,7 @@ jobs:
 
             - name: Environment Variable Demo
               run: |
-               echo "BuILD_Version= 2.0.0" >>&GITHUB_ENV
+               echo "BuILD_Version= 2.0.0" >> $GITHUB_ENV
                echo "Build version generated"
 
             - name: Dispaly Generated Version
