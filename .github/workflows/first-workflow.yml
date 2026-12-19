@@ -85,12 +85,12 @@ jobs:
             - name: Display Application Details
               run: |
                 echo "Application: $APP_NAME"
-                echo "Environment: $ENVIRONMENT"
-                echo "Version: $VERSION"
+                echo "Environment: $Environment"
+                echo "Version: $Version"
 
             - name: Environment Variable Demo
               run: |
-               echo "BuILD_Version= 2.0.0" >> $GITHUB_ENV
+               echo "BUILD_Version=2.0.0" >> $GITHUB_ENV
                echo "Build version generated"
 
             - name: Dispaly Generated Version
