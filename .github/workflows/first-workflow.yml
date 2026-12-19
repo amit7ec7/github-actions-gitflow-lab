@@ -101,7 +101,7 @@ jobs:
             - name: Generate Build Output
               id: build_info
               run: |
-                echo "BUILD_VERSION=3.0.0" >> $GITHUB_ENV
+                echo "BUILD_VERSION=3.0.0" >> $GITHUB_OUTPUT
             
             - name: Display Build Output
               run: |
